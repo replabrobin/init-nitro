@@ -1,12 +1,12 @@
 pkgname=init-nitro
-pkgver=0.8.2.1
+pkgver=0.8.3.0
 #reviisions nitro, init-nitro-rc init-intro-base-svcs
-_nrev="c937fa4fd202074dd250086ebd92de6884968b84"
+_nrev="1a9c0ee93792f1bb9a7434f8ee25c7da02aa071a"
 _rcrev="e1e3b72ee25832f34f9ffde3ca96a81fea69ec03"
 _bsrev="612105daef1aef63e4f8c4e7abb3cc84be4f9880"
 _rver=2.2.0
 _rpver=20250506
-pkgrel=3
+pkgrel=1
 pkgdesc='simple init'
 arch=('x86_64' 'aarch64')
 url='https://github.com/leahneukirchen/nitro'
@@ -38,7 +38,7 @@ source=(
 		"rm-old-proc-1-exe.start"
 		"version.txt.in"
 		)
-sha256sums=('47514091748c65b5cf48b2e5f8e53975f7d0882998ace5b00023ed10df08ae8f'
+sha256sums=('3f050e4075f14344568dc462de5f14e178b71678a08ddbe8fa4db679ae648c48'
             'f837a384b64e538c6489ff708c7a1c39a9ceca6e47b2130eecb6fa6470a0c096'
             'd0d72c56437a8d8b1c215ff3aefc67f9517aa3f57d78758c390c0bbafaca052e'
             '95ef4d2868b978c7179fe47901e5c578e11cf273d292bd6208bd3a7ccb029290'
