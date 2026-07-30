@@ -1,5 +1,5 @@
 pkgname=init-nitro
-pkgver=0.8.3.5
+pkgver=0.8.3.6
 #reviisions nitro, init-nitro-rc init-intro-base-svcs
 _nrev="1a9c0ee93792f1bb9a7434f8ee25c7da02aa071a"
 _rcrev="e1e3b72ee25832f34f9ffde3ca96a81fea69ec03"
@@ -44,7 +44,7 @@ sha256sums=('3f050e4075f14344568dc462de5f14e178b71678a08ddbe8fa4db679ae648c48'
             '071618745ff8a8a4473747dab599375beec88555706cae8d75f733b8eb3d8f28'
             'e7341f0e69dd20924126419131f84ed67a5f0e697006b187d0edde900b8a90b1'
             '2940cec3306bc3907bcc48ccbdc4cf750a7324037f06b8e4d7d0d928ca5b606e'
-            'c39721fbf22b0699e369eb1982311dd5d52cae4ee7c0bc942c7a96418d8d576f')
+            '44a448a8a1c39042f6ffd645c32f2a93a0d22b6c0996e2de6970b8612cd7c237')
 validpgpkeys=()
 
 
