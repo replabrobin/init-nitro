@@ -1,5 +1,5 @@
 pkgname=init-nitro
-pkgver=0.8.3.3
+pkgver=0.8.3.4
 #reviisions nitro, init-nitro-rc init-intro-base-svcs
 _nrev="1a9c0ee93792f1bb9a7434f8ee25c7da02aa071a"
 _rcrev="e1e3b72ee25832f34f9ffde3ca96a81fea69ec03"
