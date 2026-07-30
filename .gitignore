@@ -60,6 +60,7 @@ dkms.conf
 /devel/
 /src/
 /pkg/
+/alpm-hooks/
 /00README
 /nitro-*.tar.gz
 /runit-*.tar.gz
