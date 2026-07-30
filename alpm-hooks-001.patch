@@ -199,7 +199,7 @@ index 0000000..523ca72
 +case $op in
 +	(sysctl) nitro_live; each_conf /usr/bin/sysctl -q -p ;;
 +	(binfmt) nitro_live; each_conf /usr/lib/rc/sv.d/binfmt once ;;
-+	(restart) nitro_live; /usr/bin/nitroctl restart $@";;
++	(restart) nitro_live; /usr/bin/nitroctl restart "$@";;
 +	(add) svc_add_help ;;
 +	(del) svc_del_help ;;
 +	(*) echo >&2 "  Invalid operation '$op'"; exit 1 ;;
