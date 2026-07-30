@@ -188,7 +188,7 @@ index 0000000..523ca72
 +	done
 +}
 +
-+dbus_reload() {
++reload_debus() {
 +	dbus-send --print-reply --system --type=method_call \
 +			--dest=org.freedesktop.DBus \
 +			/ org.freedesktop.DBus.ReloadConfig > /dev/null
@@ -199,6 +199,8 @@ index 0000000..523ca72
 +case $op in
 +	(sysctl) nitro_live; each_conf /usr/bin/sysctl -q -p ;;
 +	(binfmt) nitro_live; each_conf /usr/lib/rc/sv.d/binfmt once ;;
++	(dbus_reload) runit_live; reload_dbus ;;
++	# For use by other packages
 +	(restart) nitro_live; /usr/bin/nitroctl restart "$@";;
 +	(add) svc_add_help ;;
 +	(del) svc_del_help ;;
