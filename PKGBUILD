@@ -1,11 +1,11 @@
 pkgname=init-nitro
-pkgver=0.8.3.7
+pkgver=0.8.4.0
 #reviisions nitro, init-nitro-rc init-intro-base-svcs
 _nrev="1a9c0ee93792f1bb9a7434f8ee25c7da02aa071a"
 _rcrev="e1e3b72ee25832f34f9ffde3ca96a81fea69ec03"
-_bsrev="612105daef1aef63e4f8c4e7abb3cc84be4f9880"
+_bsrev="d20fa69d8ed00b500bdeb2ae2451d5ac453acd86"
 _rver=2.3.1 #the runit version
-_tag=3.0 # alpm-hooks
+_tag=3.2 # alpm-hooks
 pkgrel=1
 pkgdesc='simple init'
 arch=('x86_64' 'aarch64')
@@ -36,15 +36,15 @@ source=(
 		)
 sha256sums=('3f050e4075f14344568dc462de5f14e178b71678a08ddbe8fa4db679ae648c48'
             'f837a384b64e538c6489ff708c7a1c39a9ceca6e47b2130eecb6fa6470a0c096'
-            'd0d72c56437a8d8b1c215ff3aefc67f9517aa3f57d78758c390c0bbafaca052e'
+            '4183382e68c4f9e8ce87122392a459f0235f766d2dc730bbf3da38c962d32dd9'
             '634f23c8c4d1d440043be0fe928ddf904626289e97bfe7c5826e93aaf2cc6fe9'
-            '9ac686c2d7caaf9bd96122db26c5b2af82a308dcbee331f3ce0b807ef5b800ee'
+            '8959015f7fc8075dd5ee0abc53e7dd7e4d65b2feb53d5bb9bcd04535166bf371'
             '1540738cb125828524b277bdfcd5804abbfa247b23d68aa1e28303dd1e39bf26'
             '08e048595bfac34ef656350c320a93de023e4b0e030a29bddaef3239d9d83d17'
             '071618745ff8a8a4473747dab599375beec88555706cae8d75f733b8eb3d8f28'
             'e7341f0e69dd20924126419131f84ed67a5f0e697006b187d0edde900b8a90b1'
             '2940cec3306bc3907bcc48ccbdc4cf750a7324037f06b8e4d7d0d928ca5b606e'
-            'd0b2796a3bbaabdffe9ab52bdf0d1dc3e95b54652c74a025e8082370ff606532')
+            'b836c45103d48b886f541f4bf55984d6e29e8f4aab755c7bbaac821ba1816966')
 validpgpkeys=()
 
 

@@ -51,7 +51,7 @@ index d66f8e7..115cb23 100644
 +.PHONY: install install_base install_s6 install_openrc install_nitro install_runit install_dinit install_wrapper install_dinit_user install_dinit_user_spawn install_userspawn_dinit
 diff --git a/nitro/atd-hooks/80-atd.hook b/nitro/atd-hooks/80-atd.hook
 new file mode 100644
-index 0000000..cd6fa74
+index 0000000..8e4a8e7
 --- /dev/null
 +++ b/nitro/atd-hooks/80-atd.hook
 @@ -0,0 +1,9 @@
@@ -149,12 +149,29 @@ index 0000000..07d7275
 +When = PostTransaction
 +Exec = /usr/share/libalpm/scripts/nitro-hook del
 +#NeedsTargets
+diff --git a/nitro/hooks/z99-check-nitro-init.hook b/nitro/hooks/z99-check-nitro-init.hook
+new file mode 100644
+index 0000000..1f1eb3e
+--- /dev/null
++++ b/nitro/hooks/z99-check-nitro-init.hook
+@@ -0,0 +1,11 @@
++[Trigger]
++Operation = Install
++Operation = Upgrade
++Type = Package
++Target = base
++
++[Action]
++Description = Detecting init ...
++When = PostTransaction
++Exec = /usr/share/libalpm/scripts/nitro-hook fix-init
++NeedsTargets
 diff --git a/nitro/scripts/nitro-hook b/nitro/scripts/nitro-hook
 new file mode 100755
-index 0000000..523ca72
+index 0000000..0a4c7ba
 --- /dev/null
 +++ b/nitro/scripts/nitro-hook
-@@ -0,0 +1,51 @@
+@@ -0,0 +1,64 @@
 +#!/bin/sh -e
 +
 +nitro_live() {
@@ -194,6 +211,18 @@ index 0000000..523ca72
 +			/ org.freedesktop.DBus.ReloadConfig > /dev/null
 +}
 +
++fix-init(){
++	if [ ! -e /bin/init ]; then
++		echo "  ==> broken init link detected"
++		if [ -x /bin/nitro ]; then
++			ln -sf nitro /bin/init
++			echo "  /bin/init --> nitro"
++		else
++			echo "  /bin/nitro is not found; /bin/init is still bad"
++		fi
++	fi
++}
++
 +op="$1"; shift
 +
 +case $op in
@@ -204,7 +233,6 @@ index 0000000..523ca72
 +	(restart) nitro_live; /usr/bin/nitroctl restart "$@";;
 +	(add) svc_add_help ;;
 +	(del) svc_del_help ;;
++	(fix-init) fix-init ;;
 +	(*) echo >&2 "  Invalid operation '$op'"; exit 1 ;;
 +esac
-+
-+exit 0
