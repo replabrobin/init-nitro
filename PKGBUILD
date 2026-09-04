@@ -1,8 +1,8 @@
 pkgname=init-nitro
-pkgver=0.8.4.0
+pkgver=0.8.4.1
 #reviisions nitro, init-nitro-rc init-intro-base-svcs
 _nrev="1a9c0ee93792f1bb9a7434f8ee25c7da02aa071a"
-_rcrev="e1e3b72ee25832f34f9ffde3ca96a81fea69ec03"
+_rcrev="3aed16d7ef1bd46666bba6f20973faa2b7f2c6e"
 _bsrev="d20fa69d8ed00b500bdeb2ae2451d5ac453acd86"
 _rver=2.3.1 #the runit version
 _tag=3.2 # alpm-hooks
