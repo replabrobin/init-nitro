@@ -1,8 +1,8 @@
 diff --git a/README.md b/README.md
-index dcd9a14..935e357 100644
+index f0bb095..e0aa1fd 100644
 --- a/README.md
 +++ b/README.md
-@@ -13,7 +13,7 @@ These are the main applications nitro is designed for:
+@@ -14,7 +14,7 @@ These are the main applications nitro is designed for:
  - As unprivileged supervision daemon on generic POSIX systems
  
  nitro is configured by a directory of scripts, defaulting to
@@ -11,7 +11,7 @@ index dcd9a14..935e357 100644
  
  ## Requirements
  
-@@ -39,7 +39,7 @@ nitro is configured by a directory of scripts, defaulting to
+@@ -40,7 +40,7 @@ nitro is configured by a directory of scripts, defaulting to
  
  ## Services
  
@@ -20,7 +20,7 @@ index dcd9a14..935e357 100644
  can contain several files:
  
  - `setup`, an optional executable file that is run before the service starts.
-@@ -211,7 +211,7 @@ Where COMMAND is one of:
+@@ -212,7 +212,7 @@ Where COMMAND is one of:
  - t: send signal SIGTERM to SERVICE
  - k: send signal SIGKILL to SERVICE
  - pidof: print the PID of the SERVICE, or return 1 if it's not up
@@ -29,7 +29,7 @@ index dcd9a14..935e357 100644
  - Shutdown: shutdown (poweroff) the system
  - Reboot: reboot the system
  
-@@ -276,7 +276,7 @@ the appropriate target.
+@@ -277,7 +277,7 @@ the appropriate target.
  You can add this line to `/etc/ttys` to run `nitro` supervised by
  FreeBSD `init`:
  
@@ -52,7 +52,7 @@ index f484baa..391d0b1 100644
  .Pp
  When used as init, and the argument
 diff --git a/nitro.c b/nitro.c
-index 05d76b6..ee4566e 100644
+index 3b17a99..d66493f 100644
 --- a/nitro.c
 +++ b/nitro.c
 @@ -14,6 +14,7 @@
@@ -63,7 +63,7 @@ index 05d76b6..ee4566e 100644
  #endif
  #ifdef __NetBSD__
  #include <sys/mount.h>
-@@ -139,7 +140,8 @@ DIR *cwd;
+@@ -145,7 +146,8 @@ DIR *cwd;
  DIR *notifydir;
  char notifypath[256];
  const char *control_socket_path;
@@ -73,7 +73,7 @@ index 05d76b6..ee4566e 100644
  
  long total_reaps;
  long total_sv_reaps;
-@@ -292,6 +294,13 @@ panic()
+@@ -298,6 +300,13 @@ panic()
  #else
  #define dprn(...) {}
  #endif
@@ -87,7 +87,7 @@ index 05d76b6..ee4566e 100644
  
  int
  stat_slash(const char *dir, const char *name, struct stat *st)
-@@ -1160,36 +1169,40 @@ refresh_log:
+@@ -1166,36 +1175,40 @@ refresh_log:
  	return i;
  }
  
@@ -157,7 +157,7 @@ index 05d76b6..ee4566e 100644
  }
  
  void
-@@ -1200,8 +1213,8 @@ rescan()
+@@ -1206,8 +1219,8 @@ rescan()
  	for (i = 0; i < max_service; i++)
  		services[i].seen = 0;
  
@@ -168,7 +168,7 @@ index 05d76b6..ee4566e 100644
  	struct dirent *ent;
  	while ((ent = readdir(cwd))) {
  		char *name = ent->d_name;
-@@ -1590,19 +1603,13 @@ handle_control_sock()
+@@ -1596,19 +1609,13 @@ handle_control_sock()
  	case T_CMD_RESTART:
  	case T_CMD_READY:
  	{
@@ -192,7 +192,7 @@ index 05d76b6..ee4566e 100644
  		if (i < 0)
  			goto fail;
  		services[i].seen = 1;
-@@ -1911,10 +1918,13 @@ main(int argc, char *argv[])
+@@ -1953,10 +1960,13 @@ main(int argc, char *argv[])
  			close(voidfd);
  	}
  
@@ -210,9 +210,9 @@ index 05d76b6..ee4566e 100644
  
  	cwd = opendir(servicedir);
  	if (!cwd)
-@@ -2113,10 +2123,25 @@ again:
- 		}
- 
+@@ -2155,10 +2165,25 @@ again:
+ #if defined(__linux__) || defined(__NetBSD__) || defined(__FreeBSD__)
+ 	if (real_pid1) {
  #ifdef __linux__
 -		if (mount("/", "/", "", MS_REMOUNT | MS_RDONLY, "") < 0)
 -			prn(2, "- nitro: could not remount / read-only: errno=%d\n", errno);
@@ -223,7 +223,8 @@ index 05d76b6..ee4566e 100644
 +			prn(2, "- nitro: could not check / read-only: errno=%d return=%d\n", errno, r);
 +			rootro = -1;
 +		}
-+		else
+ 		else
+-			prn(2, "- nitro: remounted / read-only\n");
 +			// Check if the filesystem is read-only
 +			rootro = (rootst.f_flag & ST_RDONLY) ? 1 : 0;
 +
@@ -233,14 +234,13 @@ index 05d76b6..ee4566e 100644
 +			else
 +				prn(2, "- nitro: remounted / read-only\n");
 +		}
- 		else
--			prn(2, "- nitro: remounted / read-only\n");
++		else
 +			prn(2, "- nitro: / already read-only\n");
  #endif
  #ifdef __NetBSD__
  		char args[256];
 diff --git a/nitroctl.c b/nitroctl.c
-index 6d12671..8712057 100644
+index 135d8b0..6816d96 100644
 --- a/nitroctl.c
 +++ b/nitroctl.c
 @@ -611,7 +611,7 @@ main(int argc, char *argv[])
