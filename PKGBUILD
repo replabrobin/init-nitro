@@ -1,7 +1,7 @@
 pkgname=init-nitro
-pkgver=0.8.5
+pkgver=0.9.0
 #reviisions nitro, init-nitro-rc init-intro-base-svcs
-_nrev="1385c059ee1cd326d6cb3c0adc2387feedf24114"
+_nrev="9c9d2c4f5e3d65ecd813c77208fdee88156e085c"
 _rcrev="edd1ecfe2ad84277fe88b2d518fc8b557027d04b"
 _bsrev="d20fa69d8ed00b500bdeb2ae2451d5ac453acd86"
 _rver=2.3.1 #the runit version
@@ -34,7 +34,7 @@ source=(
 		"version.txt.in"
 		"alpm-hooks-001.patch"
 		)
-sha256sums=('71ff47e9d3df9ac8422eb5b9b82a22fa2fd196f379f138a2e326f12fb595397f'
+sha256sums=('08bc5d2ce8d854951c0d410c1f952780ac4d5273f445a89051483d83fc919b50'
             '518c48fdeb5b41a9a43d7439db3a14b0d772941586b6912de361293b170f1255'
             '4183382e68c4f9e8ce87122392a459f0235f766d2dc730bbf3da38c962d32dd9'
             '634f23c8c4d1d440043be0fe928ddf904626289e97bfe7c5826e93aaf2cc6fe9'
